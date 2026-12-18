@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071634">
+<meta name="format-detection" content="telephone=no">
+<title>Программа · Дискуссионный клуб финансовых директоров</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Оформление по образцу PDF-программы от 14.12.2026: фон с сиянием, Manrope, тёмные карточки, бирюзовые акценты */
+:root{
+  --navy:#071634; --card:rgba(9,25,58,.80); --card-hi:rgba(20,48,92,.55);
+  --line:rgba(120,190,225,.22); --text:#ffffff; --muted:#b8c8e0;
+  --teal:#3fd6c0; --teal2:#2aa7b8; --bar1:#1f8a98; --bar2:#1b5c86; --break:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);background:var(--navy);font:15px/1.45 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-weight:500}
+.fon{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background:#071634 url(img/fon.jpg) center top/cover no-repeat}
+.fon::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(7,22,52,.15) 0%,rgba(7,22,52,.35) 60%,rgba(7,22,52,.55) 100%)}
+.orn{height:14px;background:#0b2147 url(img/ornament.png) left center/auto 14px repeat-x}
+.orn.top{position:-webkit-sticky;position:sticky;top:0;z-index:7}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+header.card{padding:18px 16px 16px;margin-bottom:12px}
+.logos{display:flex;align-items:center}.logos>*+*{margin-left:12px}
+.logos .nn{height:40px;width:auto}
+.logos .sep{width:1px;align-self:stretch;background:rgba(255,255,255,.55)}
+.logos .club{height:24px;width:auto;max-width:calc(100% - 90px)}
+.kicker{margin-top:10px;font-weight:700;letter-spacing:.22em;font-size:11.5px;text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+.sub{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.35}
+.bar{height:4px;width:64px;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--teal2));margin-top:12px}
+.info{display:grid;gap:10px;margin-bottom:12px}
+.ib{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:12px 14px}
+.ib svg{width:18px;height:18px;margin-top:1px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib b{display:block;font-weight:700;font-size:14.5px}
+.ib p{margin:2px 0 0;font-size:14px;color:#e6eefb;font-weight:500}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pdf{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-weight:700;border-radius:14px;padding:12px;font-size:14.5px;background:linear-gradient(90deg,var(--bar1),var(--bar2));border:1px solid rgba(120,220,230,.35)}
+.pdf svg{margin-right:8px;width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav{position:-webkit-sticky;position:sticky;top:14px;z-index:6;margin:0 -14px 2px;padding:8px 14px;background:rgba(7,22,52,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav a+a{margin-left:6px}
+nav a{flex:0 0 auto;text-decoration:none;color:#fff;border:1px solid rgba(63,214,192,.55);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+nav a span{color:var(--muted);font-weight:500;margin-left:4px}
+nav a.on{background:linear-gradient(90deg,var(--bar1),var(--bar2));border-color:transparent}
+nav a.on span{color:#d8f4f4}
+section{scroll-margin-top:70px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+section h2{margin:0;padding:9px 14px;text-align:center;font-size:16px;font-weight:800;background:linear-gradient(90deg,var(--bar1),var(--bar2))}
+section h2 small{font-size:12.5px;font-weight:600;color:#d8f4f4;margin-left:4px}
+.it{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 12px;border-top:1px solid var(--line);align-items:start}
+.list .it:first-child{border-top:0}
+.t{justify-self:start;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;border:1.5px solid rgba(63,214,192,.75);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.3;background:rgba(7,22,52,.35)}
+.t.ind{white-space:normal;text-align:center;border-radius:8px;border-color:rgba(255,255,255,.35);font-size:11.5px;font-weight:600;padding:4px 8px;line-height:1.25}
+.ttl{font-weight:700;font-size:15px;line-height:1.3}
+.note{color:var(--muted);font-size:12.5px;margin-top:2px}
+.tag{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:1px}
+.sp{margin-top:5px;padding-left:8px;border-left:3px solid var(--teal)}
+.sp+.sp{margin-top:5px}
+.sp .r{color:var(--muted);font-size:12px;line-height:1.3;font-weight:500}
+.sp .n{font-weight:800;font-size:14px;margin-top:1px}
+.sp{display:flex;flex-direction:column}.sp .n{order:2}.sp .r{order:1}
+.qa .ttl{font-weight:500;font-size:14px}
+.brk,.fun{background:var(--card-hi)}
+.brk .ttl,.fun .ttl{font-weight:600}
+.it.now{background:rgba(63,214,192,.20);box-shadow:inset 4px 0 0 var(--teal)}
+.it.now .t{background:var(--teal);color:#06213a;border-color:var(--teal)}
+.it.now .t{border-radius:12px;text-align:center}.it.now .t::after{content:"сейчас";display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+section.plain{background:none;border:0;border-radius:0;overflow:visible;margin-top:16px}
+section.plain h2{background:none;text-align:left;padding:0 2px 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+section.plain h2 small{text-transform:none;letter-spacing:0;color:var(--muted)}
+.places,.org{display:grid;gap:8px}
+.pl{display:block;text-decoration:none;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pl .ttl{display:flex;justify-content:space-between;font-size:14.5px}
+.pl .go{margin-left:8px;color:var(--teal);font-size:12px;font-weight:700;white-space:nowrap}
+.org a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px}
+.org a .ph{margin-left:10px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+footer{margin-top:18px;color:var(--muted);font-size:11.5px;text-align:center}
+@media (min-width:640px){
+  .wrap{padding:24px 24px 40px}
+  header.card{padding:24px}
+  .logos .nn{height:56px}.logos .club{height:34px}
+  h1{font-size:46px}
+  .info{grid-template-columns:1fr 1fr}.info .wide{grid-column:1/-1}
+  .places,.org{grid-template-columns:1fr 1fr}
+  .it{grid-template-columns:130px minmax(0,1fr)}
+  nav{margin:0 -24px 2px;padding:8px 24px}
+}
+.ic{width:17px;height:17px;vertical-align:-3px;margin-right:6px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.loc{display:inline-flex;align-items:flex-start;text-decoration:none;color:var(--muted)}
+.loc span{text-decoration:underline dashed rgba(63,214,192,.7) 1px;text-underline-offset:3px}
+.loc svg{flex:0 0 13px;margin-right:4px;width:13px;height:13px;margin-top:2px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.loc:active span,.loc:hover span{color:#fff;text-decoration-style:solid}
+section[data-date] h2{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;padding-right:46px;padding-left:46px}
+.tgl{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(7,22,52,.25);padding:0;cursor:pointer}
+.tgl::before,.tgl::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;background:#fff;border-radius:1px;transition:transform .2s}
+.tgl::after{transform:rotate(90deg)}
+section:not(.closed) .tgl::after{transform:rotate(0)}
+section.closed .list{display:none}
+section.past h2{background:linear-gradient(90deg,rgba(31,138,152,.55),rgba(27,92,134,.55))}
+section.past{opacity:.85}
+.done{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d8f4f4;border:1px solid rgba(216,244,244,.6);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+nav a.past{opacity:.6}
+.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.wrap{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.ttl,.sp .n,.sp .r,.note{overflow-wrap:break-word;word-wrap:break-word}
+@media (min-width:640px){.wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}}
+@media (max-width:359px){.it{grid-template-columns:96px minmax(0,1fr);gap:9px;padding:10px 9px}.t{font-size:11.5px;padding:3px 7px}.t.ind{font-size:10.5px}h1{font-size:30px}.logos .nn{height:34px}.org a{font-size:13px}.org a .ph{font-size:12.5px}}
+/* очень узкий экран или крупный шрифт в настройках телефона: время над пунктом */
+@media (max-width:339px){.it{grid-template-columns:minmax(0,1fr);gap:6px}.t.ind{justify-self:start}}
+/* подсказка, что ленту дней можно прокрутить вбок */
+@media (max-width:639px){nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}nav.end{-webkit-mask-image:none;mask-image:none}}
+</style>
+</head>
+<body>
+<div class="fon"></div>
+<div class="orn top"></div>
+<div class="wrap">
+
+<header class="card">
+  <div class="logos">
+    <img class="nn" src="img/logo-nornickel.png" alt="Норникель">
+    <span class="sep"></span>
+    <img class="club" src="img/logo-club.png" alt="Дискуссионный клуб финансовых директоров">
+  </div>
+  <div class="kicker">Норильск · 12–14 января 2027</div>
+  <h1>Программа</h1>
+  <div class="sub">Встречи дискуссионного клуба финансовых директоров блока экономики и финансов</div>
+  <div class="bar"></div>
+</header>
+
+<div class="info">
+  <div class="card ib wide"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Место проведения</b><p>г. Норильск, Культурный центр «Башня», 5 этаж, конференц-зал</p></div></div>
+  <div class="card ib"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1.5 3h-3z"/><path d="M10.5 6 8.5 16 12 21l3.5-5-2-10"/></svg><div><b>Дресс-код</b><p>Casual, Business-Casual</p></div></div>
+  <div class="card ib wide"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/></svg><div><b>Погода в Норильске</b><p>В середине января обычно −25…−35 °C, бывает до −45 °C с сильным ветром; день очень короткий — заканчивается полярная ночь. Возьмите пуховик, шапку, перчатки, тёплую обувь и пауэрбанк: на морозе телефон быстро разряжается.</p></div></div>
+  <a class="pdf wide" href="../programma.pdf"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Скачать программу в PDF</a>
+</div>
+
+<nav id="days">
+  <a href="#d12">12 янв<span>вт</span></a>
+  <a href="#d13">13 янв<span>ср</span></a>
+  <a href="#d14">14 янв<span>чт</span></a>
+  <a href="#d15">15 янв<span>пт</span></a>
+  <a href="#places">Адреса</a>
+  <a href="#org">Организаторы</a>
+</nav>
+
+<section id="d12" data-date="2027-01-12">
+  <h2>12 января 2027 г. <small>вторник</small></h2>
+  <div class="list">
+    <div class="it"><div class="t ind">По индивид. расписанию</div><div><div class="ttl">Прилёт в Норильск и переезд в гостиницу</div></div></div>
+    <div class="it"><div class="t ind">По индивид. расписанию</div><div><div class="ttl">Размещение в гостинице «Полярная звезда»</div></div></div>
+    <div class="it fun" data-s="15:00" data-e="16:30"><div class="t">15:00 – 16:30</div><div><div class="ttl">Экскурсия (группа №1)</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2014"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>«Музей»</span></a></div></div>
+    <div class="it fun" data-s="15:30" data-e="17:00"><div class="t">15:30 – 17:00</div><div><div class="ttl">Экскурсия (группа №2)</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2014"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>«Музей»</span></a></div></div>
+  </div>
+</section>
+
+<section id="d13" data-date="2027-01-13">
+  <h2>13 января 2027 г. <small>среда</small></h2>
+  <div class="list">
+    <div class="it" data-s="09:30" data-e="10:00"><div class="t">09:30 – 10:00</div><div><div class="ttl">Сбор участников</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%201"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>5 этаж, конференц-зал, «Башня»</span></a></div></div>
+    <div class="it talk" data-s="10:00" data-e="10:10"><div class="t">10:00 – 10:10</div><div><div class="ttl">Открытие мероприятия. Вступительное слово</div>
+      <div class="sp"><div class="n">Матюшин Кирилл Русланович</div><div class="r">Вице-президент по экономике ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it talk" data-s="10:10" data-e="11:20"><div class="t">10:10 – 11:20</div><div><div class="tag">Доклад</div><div class="ttl">«Итоги бюджетной сессии ОЖ2026/ГБ2027. Основные вызовы и параметры бюджета Компании на 2027 год»</div>
+      <div class="sp"><div class="n">Коврижников Михаил Валерьевич</div><div class="r">Заместитель директора Экономического департамента — начальник Управления сводного и бюджетного планирования ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it qa" data-s="11:20" data-e="11:30"><div class="t">11:20 – 11:30</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it brk" data-s="11:30" data-e="12:00"><div class="t">11:30 – 12:00</div><div><div class="ttl"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>Перерыв. Кофе-брейк</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%201"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>1 этаж, кафе «Башня»</span></a></div></div>
+    <div class="it talk" data-s="12:00" data-e="12:30"><div class="t">12:00 – 12:30</div><div><div class="tag">Доклад</div><div class="ttl">«Результаты бенчмаркинга на переделах добычи и обогащения»</div>
+      <div class="sp"><div class="n">Парфенова Анна Алексеевна</div><div class="r">Заместитель директора Экономического департамента — начальник Управления межотраслевого и сценарного планирования ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it qa" data-s="12:30" data-e="12:40"><div class="t">12:30 – 12:40</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it talk" data-s="12:40" data-e="12:55"><div class="t">12:40 – 12:55</div><div><div class="tag">Доклад</div><div class="ttl">«Оптимизация процесса администрирования ВГО договоров. Статус»</div>
+      <div class="sp"><div class="n">Дятлова Елена Сергеевна</div><div class="r">Директор по финансам и управлению эффективностью ООО «Норникель-спутник»</div></div></div></div>
+    <div class="it qa" data-s="12:55" data-e="13:10"><div class="t">12:55 – 13:10</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it talk" data-s="13:10" data-e="13:40"><div class="t">13:10 – 13:40</div><div><div class="tag">Доклад</div><div class="ttl">«Обзор изменения налогового законодательства на 2027 год и влияние на Компанию»</div>
+      <div class="sp"><div class="n">Кизимов Андрей Сергеевич</div><div class="r">Директор Налогового департамента ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it qa" data-s="13:40" data-e="13:50"><div class="t">13:40 – 13:50</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it brk" data-s="14:00" data-e="15:00"><div class="t">14:00 – 15:00</div><div><div class="ttl"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6"/><path d="M17 21V3c-2 1-3 3.5-3 7h3"/></svg>Перерыв. Обед</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%202"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Ресторан гостиницы «Полярная звезда»</span></a></div></div>
+    <div class="it talk" data-s="15:10" data-e="16:20"><div class="t">15:10 – 16:20</div><div><div class="tag">Доклад</div><div class="ttl">«Финансовая стратегия Компании в условиях турбулентных рынков»</div>
+      <div class="sp"><div class="n">Лиханов Алексей Игоревич</div><div class="r">Директор Департамента корпоративных финансов ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it qa" data-s="16:20" data-e="16:30"><div class="t">16:20 – 16:30</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it brk" data-s="16:30" data-e="17:00"><div class="t">16:30 – 17:00</div><div><div class="ttl"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>Перерыв. Кофе-брейк</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%201"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>1 этаж, кафе «Башня»</span></a></div></div>
+    <div class="it talk" data-s="17:00" data-e="18:00"><div class="t">17:00 – 18:00</div><div><div class="tag">Доклад</div><div class="ttl">«Использование искусственного интеллекта в Заполярном филиале ПАО «ГМК «Норильский никель»»</div>
+      <div class="sp"><div class="n">Артамонова Наталья Федоровна</div><div class="r">Руководитель Проектного офиса по внедрению генеративного искусственного интеллекта ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it qa" data-s="18:10" data-e="18:20"><div class="t">18:10 – 18:20</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it talk" data-s="18:20" data-e="18:30"><div class="t">18:20 – 18:30</div><div><div class="ttl">Подведение итогов встречи. Завершение мероприятия</div>
+      <div class="sp"><div class="n">Профатило Сергей Анатольевич</div><div class="r">Директор по экономике и финансам ЗФ ПАО «ГМК «Норильский никель»</div></div>
+      <div class="sp"><div class="n">Руцков Антон Михайлович</div><div class="r">Директор Департамента инвестиционного анализа и контроля ЗФ ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it fun" data-s="19:10" data-e="23:00"><div class="t">19:10 – 23:00</div><div><div class="ttl"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6"/><path d="M17 21V3c-2 1-3 3.5-3 7h3"/></svg>Гастроужин + кулинарный мастер-класс</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%202"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Ресторан гостиницы «Полярная звезда»</span></a></div></div>
+  </div>
+</section>
+
+<section id="d14" data-date="2027-01-14">
+  <h2>14 января 2027 г. <small>четверг</small></h2>
+  <div class="list">
+    <div class="it" data-s="09:50" data-e="10:00"><div class="t">09:50 – 10:00</div><div><div class="ttl">Сбор участников. Отъезд от гостиницы «Полярная звезда»</div></div></div>
+    <div class="it fun" data-s="10:00" data-e="13:55"><div class="t">10:00 – 13:55</div><div><div class="ttl">Большая обзорная историческая экскурсия по городу Норильску</div></div></div>
+    <div class="it brk" data-s="14:00" data-e="14:50"><div class="t">14:00 – 14:50</div><div><div class="ttl"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6"/><path d="M17 21V3c-2 1-3 3.5-3 7h3"/></svg>Перерыв. Обед</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%202"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Ресторан гостиницы «Полярная звезда»</span></a></div></div>
+    <div class="it talk" data-s="15:00" data-e="16:00"><div class="t">15:00 – 16:00</div><div><div class="tag">Доклад</div><div class="ttl">«Трансформация функции „Экономика и планирование“: обзор опыта других компаний; результаты пилотного проекта на КГМК»</div>
+      <div class="sp"><div class="n">Соколова Екатерина Сергеевна</div><div class="r">Заместитель Генерального директора «Кольской горно-металлургической компании» по экономике и финансам</div></div>
+      <div class="sp"><div class="n">Марк Гилилов</div><div class="r">Партнер Б1</div></div></div></div>
+    <div class="it qa" data-s="16:00" data-e="16:20"><div class="t">16:00 – 16:20</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it brk" data-s="16:20" data-e="16:50"><div class="t">16:20 – 16:50</div><div><div class="ttl"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>Перерыв. Кофе-брейк</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%201"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>1 этаж, кафе «Башня»</span></a></div></div>
+    <div class="it talk" data-s="16:50" data-e="17:20"><div class="t">16:50 – 17:20</div><div><div class="tag">Доклад</div><div class="ttl">«Эволюция бюджетной модели КГМК»</div>
+      <div class="sp"><div class="n">Лукьянов Илья Александрович</div><div class="r">Заместитель Генерального директора по экономике и финансам ООО «НН Девелопмент»</div></div>
+      <div class="sp"><div class="n">Соколова Екатерина Сергеевна</div><div class="r">Заместитель Генерального директора «Кольской горно-металлургической компании» по экономике и финансам</div></div></div></div>
+    <div class="it qa" data-s="17:20" data-e="17:30"><div class="t">17:20 – 17:30</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it talk" data-s="17:30" data-e="17:50"><div class="t">17:30 – 17:50</div><div><div class="tag">Доклад</div><div class="ttl">«Опыт АХФД действующих подрядчиков»</div>
+      <div class="sp"><div class="n">Гладков Максим Сергеевич</div><div class="r">Директор по экономике и финансам ООО «ГРК «Быстринское»</div></div></div></div>
+    <div class="it qa" data-s="17:50" data-e="18:00"><div class="t">17:50 – 18:00</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it talk" data-s="18:00" data-e="18:30"><div class="t">18:00 – 18:30</div><div><div class="tag">Доклад</div><div class="ttl">«Создание сметного центра капитального строительства»</div>
+      <div class="sp"><div class="n">Горбунов Евгений Васильевич</div><div class="r">Заместитель директора Департамента — директор по трансформации инвестиционной и сметной деятельности ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it qa" data-s="18:30" data-e="18:40"><div class="t">18:30 – 18:40</div><div><div class="ttl">Сессия вопросов и ответов</div></div></div>
+    <div class="it talk" data-s="18:40" data-e="19:10"><div class="t">18:40 – 19:10</div><div><div class="ttl">Подведение итогов встречи. Завершение мероприятия</div>
+      <div class="sp"><div class="n">Матюшин Кирилл Русланович</div><div class="r">Вице-президент по экономике ПАО «ГМК «Норильский никель»</div></div></div></div>
+    <div class="it" data-s="19:10" data-e="20:00"><div class="t">19:10 – 20:00</div><div><div class="ttl">Свободное время</div></div></div>
+    <div class="it fun" data-s="20:00" data-e="24:00"><div class="t">20:00 – 00:00</div><div><div class="ttl">Вечернее мероприятие. Боулинг, фуршет</div><a class="note loc" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2050%20%D0%BB%D0%B5%D1%82%20%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F%2C%206"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Спорт-холл «Айка», 3 этаж</span></a></div></div>
+  </div>
+</section>
+
+<section id="d15" data-date="2027-01-15">
+  <h2>15 января 2027 г. <small>пятница</small></h2>
+  <div class="list">
+    <div class="it"><div class="t ind">По индивид. расписанию</div><div><div class="ttl">Выезд из гостиницы «Полярная звезда»</div></div></div>
+    <div class="it"><div class="t ind">По индивид. расписанию</div><div><div class="ttl">Вылет из Норильска</div></div></div>
+  </div>
+</section>
+
+<section id="places" class="plain">
+  <h2>Места и адреса</h2>
+  <div class="places">
+    <a class="box pl" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%201"><div class="ttl">Культурный центр «Башня»<span class="go">на карте →</span></div><div class="note">Ленинский проспект, 1. Вход со стороны Октябрьской площади. Встреча — 5 этаж, конференц-зал</div></a>
+    <a class="box pl" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%202"><div class="ttl">Гостиница «Полярная звезда»<span class="go">на карте →</span></div><div class="note">Ленинский проспект, 2. Напротив «Башни», через Октябрьскую площадь</div></a>
+    <a class="box pl" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2050%20%D0%BB%D0%B5%D1%82%20%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F%2C%206"><div class="ttl">Спорт-холл «Айка»<span class="go">на карте →</span></div><div class="note">Улица 50 лет Октября, 6. Боулинг — 3 этаж</div></a>
+    <a class="box pl" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2014"><div class="ttl">Музей Норильска<span class="go">на карте →</span></div><div class="note">Ленинский проспект, 14. Музейно-выставочный комплекс</div></a>
+  </div>
+</section>
+
+<section id="org" class="plain">
+  <h2>Организаторы <small>нажмите, чтобы позвонить</small></h2>
+  <div class="org">
+    <a href="tel:+79173409588"><span>Руцков Антон</span><span class="ph">+7 917 340-95-88</span></a>
+    <a href="tel:+79135313791"><span>Виниченко Анастасия</span><span class="ph">+7 913 531-37-91</span></a>
+    <a href="tel:+79135015551"><span>Симончук Валерия</span><span class="ph">+7 913 501-55-51</span></a>
+    <a href="tel:+79050934703"><span>Лобачева Анастасия</span><span class="ph">+7 905 093-47-03</span></a>
+    <a href="tel:+79131663625"><span>Андреева Полина</span><span class="ph">+7 913 166-36-25</span></a>
+    <a href="tel:+79059764544"><span>Безруков Виктор</span><span class="ph">+7 905 976-45-44</span></a>
+  </div>
+</section>
+
+<footer>Время местное (Норильск, UTC+7). Программа от 14.12.2026.</footer>
+</div>
+<div class="orn"></div>
+
+<script>
+// Лента дней: убираем затухание справа, когда докрутили до конца
+(function(){var v=document.getElementById('days');function f(){v.classList.toggle('end',v.scrollLeft+v.clientWidth>=v.scrollWidth-2);}v.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();})();
+</script>
+<script>
+// По норильскому времени (UTC+7): прошедшие дни свёрнуты и раскрываются по «+»,
+// у текущего дня подсвечен пункт, который идёт сейчас. Для проверки: ?t=2027-01-13T10:30
+(function(){
+  var p=new URLSearchParams(location.search), t=p.get('t');
+  var now=t?new Date(t+'+07:00'):new Date();
+  var n=new Date(now.getTime()+7*3600e3);
+  var day=n.toISOString().slice(0,10), mins=n.getUTCHours()*60+n.getUTCMinutes();
+  function m(s){var a=s.split(':');return +a[0]*60+ +a[1];}
+  var days=document.querySelectorAll('section[data-date]');
+  days.forEach(function(sec){
+    var h=sec.querySelector('h2'), nav=document.querySelector('nav a[href="#'+sec.id+'"]');
+    var b=document.createElement('button'); b.type='button'; b.className='tgl';
+    b.setAttribute('aria-label','Свернуть или раскрыть день'); h.appendChild(b);
+    function set(closed){sec.classList.toggle('closed',closed);b.setAttribute('aria-expanded',!closed);}
+    h.addEventListener('click',function(){set(!sec.classList.contains('closed'));});
+    if(sec.dataset.date<day){
+      sec.classList.add('past'); set(true);
+      var lbl=document.createElement('span'); lbl.className='done'; lbl.textContent='прошёл'; h.insertBefore(lbl,b);
+      if(nav){nav.classList.add('past'); nav.addEventListener('click',function(){set(false);});}
+    } else set(false);
+  });
+  var sec=document.querySelector('section[data-date="'+day+'"]'); if(!sec) return;
+  var nav=document.querySelector('nav a[href="#'+sec.id+'"]'); if(nav) nav.classList.add('on');
+  var cur=null;
+  sec.querySelectorAll('.it[data-s]').forEach(function(el){
+    if(mins>=m(el.dataset.s)&&mins<m(el.dataset.e)){el.classList.add('now');cur=cur||el;}
+  });
+  if(!location.hash) setTimeout(function(){(cur||sec).scrollIntoView({block:cur?'center':'start'});},150);
+})();
+</script>
+</body>
+</html>
